@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | QueueLess</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">Q</span>
+            <div>
+                <h2>QueueLess</h2>
+                <p>AI Queue Platform</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="active" data-nav="overview">📊 Overview</a>
+            <a href="#queue-status" data-nav="queue-status">🎫 Live Queue AI</a>
+            <a href="#find-hospital" data-nav="find-hospital">🏢 Organizations</a>
+            <a href="#myAppointmentsSection" id="myAppointmentsNav" data-nav="appointments">📅 My Appointments</a>
+        </nav>
+
+        <div class="sidebar-ai-badge">
+            <strong><span class="pulse-dot"></span> AI Wait Engine</strong>
+            <span>Auto-recalculates wait times every 10s from queue depth &amp; counter pace.</span>
+        </div>
+
+        <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Smart Queue Dashboard</h2>
+                <p>Track live AI waiting times and book tokens across hospitals, banks &amp; civic centres.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-clock-pill" id="aiSyncIndicator">
+                    <span class="pulse-dot"></span>
+                    <span id="aiSyncTime">Live AI Ready</span>
+                </span>
+
+                <div class="profile-info">
+                    <div class="profile-avatar" id="profileInitial">U</div>
+                    <div>
+                        <strong id="profileName">User</strong>
+                        <small id="profileEmail">user@example.com</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section id="overview" class="dashboard-welcome">
+            <div>
+                <h1 id="welcomeMessage">Welcome!</h1>
+                <p>
+                    Choose an organization, check AI-predicted peak hours before visiting,
+                    and monitor your queue token updating in real time.
+                </p>
+                <div class="welcome-actions">
+                    <a href="#find-hospital" class="primary-link">Explore Organizations</a>
+                    <a href="#queue-status" class="ghost-light-btn">View Live Queue</a>
+                </div>
+            </div>
+
+            <div class="welcome-summary-pill">
+                <small>Next AI Wait Estimate</small>
+                <strong id="bannerNextWait">--</strong>
+                <span id="bannerNextContext">No active token</span>
+            </div>
+        </section>
+
+        <!-- KPI STATISTICS -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">📅</span>
+                </div>
+                <h3>Total Appointments</h3>
+                <p class="stat-number" id="statTotalAppointments">0</p>
+                <small>All booked tokens</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">🎫</span>
+                </div>
+                <h3>Active Tokens</h3>
+                <p class="stat-number" id="statActiveTokens">0</p>
+                <small>Currently waiting or serving</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">🤖</span>
+                </div>
+                <h3>AI Estimated Wait</h3>
+                <p class="stat-number" id="statEstimatedWait">--</p>
+                <small id="statWaitTrend">Updates dynamically</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-icon">⏱️</span>
+                </div>
+                <h3>Time Saved Virtually</h3>
+                <p class="stat-number" id="statTimeSaved">0 min</p>
+                <small>Estimated lobby wait avoided</small>
+            </div>
+        </section>
+
+        <!-- LIVE QUEUE STATUS -->
+        <section id="queue-status" class="dashboard-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>Live Queue Status &amp; AI Wait Tracker</h2>
+                    <p>Watch your position, serving counter, and AI-adjusted waiting time update automatically.</p>
+                </div>
+                <div id="activeTokenSelectorWrap" hidden>
+                    <select id="activeTokenSelector" class="secondary-btn" aria-label="Select active token"></select>
+                </div>
+            </div>
+
+            <div id="liveQueueContainer">
+                <div class="dashboard-empty-state">
+                    <span>🎫</span>
+                    <h3>No active queue token</h3>
+                    <p>Select an organization below and book a digital token to start live AI tracking.</p>
+                    <a href="#find-hospital" class="primary-link" style="background:#2563eb;color:#fff;">Book a Token</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPLORE ORGANIZATIONS -->
+        <section id="find-hospital" class="dashboard-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>Explore Organizations</h2>
+                    <p>Compare live queue traffic and AI wait estimates across hospitals, clinics, banks &amp; civic hubs.</p>
+                </div>
+            </div>
+
+            <div class="category-pills" id="categoryPills">
+                <button type="button" class="category-pill active" data-type="ALL">All Organizations</button>
+                <button type="button" class="category-pill" data-type="HOSPITAL">🏥 Hospitals</button>
+                <button type="button" class="category-pill" data-type="CLINIC">🩺 Clinics</button>
+                <button type="button" class="category-pill" data-type="BANK">🏦 Banks</button>
+                <button type="button" class="category-pill" data-type="GOVERNMENT">🏛️ Government</button>
+                <button type="button" class="category-pill" data-type="SERVICE_CENTRE">🏢 Service Centres</button>
+            </div>
+
+            <div class="hospital-search">
+                <input
+                    type="text"
+                    id="hospitalSearch"
+                    placeholder="Search by name, city, or service (e.g. City Care, Bank, Passport)...">
+                <button type="button" id="searchButton">Search</button>
+            </div>
+
+            <div class="hospital-grid" id="hospitalGrid">
+                <p>Loading organizations...</p>
+            </div>
+
+            <p id="noHospitalMessage" class="empty-message" hidden>
+                No matching organizations found. Try clearing your filter or search keyword.
+            </p>
+        </section>
+
+        <!-- DEPARTMENTS / SERVICE DESKS -->
+        <section id="departmentSection" class="dashboard-section" hidden>
+            <div class="section-header-row">
+                <div>
+                    <h2 id="selectedHospitalTitle">Departments &amp; Service Counters</h2>
+                    <p id="selectedHospitalSubtitle">Choose a service counter to view its AI wait forecast and book a token.</p>
+                </div>
+                <button type="button" id="backToHospitals" class="secondary-btn">← Back to Organizations</button>
+            </div>
+
+            <div id="departmentGrid" class="hospital-grid">
+                <p>Loading departments...</p>
+            </div>
+        </section>
+
+        <!-- APPOINTMENT BOOKING + AI HOURLY FORECAST -->
+        <section id="appointmentSection" class="dashboard-section" hidden>
+            <div class="section-header-row">
+                <div>
+                    <h2 id="bookingDepartmentName">Book Your Digital Token</h2>
+                    <p id="bookingOrgName">Check the AI crowd forecast and confirm your appointment date.</p>
+                </div>
+                <button type="button" id="backToDepartments" class="secondary-btn">← Change Counter</button>
+            </div>
+
+            <div class="booking-grid">
+                <div class="booking-form-card">
+                    <form id="appointmentForm">
+                        <label for="appointmentDate">Select Appointment Date</label>
+                        <input type="date" id="appointmentDate" required>
+
+                        <div class="ai-reason-note" id="bookingAiSummary">
+                            AI Wait Forecast: Loading live estimate...
+                        </div>
+
+                        <button type="submit" id="bookAppointmentButton" class="card-action-btn" style="width:100%;margin-top:14px;">
+                            Confirm &amp; Generate Token
+                        </button>
+                    </form>
+                    <p id="appointmentMessage" class="auth-feedback"></p>
+                </div>
+
+                <div class="forecast-card">
+                    <div class="card-header-flex">
+                        <h3 style="margin:0;font-size:16px;">🤖 AI 6-Hour Crowd Forecast</h3>
+                        <span class="org-type-badge" id="forecastBestLabel">Analyzing...</span>
+                    </div>
+                    <p style="font-size:12px;color:#64748b;margin-top:4px;">
+                        Predicted waiting time across upcoming hours so you can pick the fastest visit window.
+                    </p>
+                    <div class="forecast-bars" id="forecastBars">
+                        <p style="font-size:13px;color:#64748b;">Loading AI forecast...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING SUCCESS -->
+        <section id="bookingSuccessSection" class="dashboard-section" hidden>
+            <div class="live-queue-panel" style="text-align:center;">
+                <span class="status-pill status-in_progress">✓ Token Confirmed</span>
+                <h1 id="generatedToken" style="font-size:44px;color:#1d4ed8;margin:10px 0 4px;">Token #--</h1>
+                <p id="confirmedOrganization" style="font-weight:700;color:#0f172a;margin:0;"></p>
+                <p id="confirmedDepartment" style="color:#475569;margin:4px 0;"></p>
+                <p id="confirmedDate" style="color:#64748b;font-size:13px;margin:4px 0;"></p>
+                <p id="confirmedAiWait" style="color:#1d4ed8;font-weight:700;margin:10px 0;"></p>
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px;">
+                    <button type="button" id="jumpToLiveQueueBtn" class="card-action-btn">Track in Live Queue AI</button>
+                    <button type="button" id="bookAnotherBtn" class="secondary-btn">Book Another Token</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY APPOINTMENTS -->
+        <section id="myAppointmentsSection" class="dashboard-section">
+            <div class="section-header-row">
+                <div>
+                    <h2>My Appointments &amp; Token History</h2>
+                    <p>View active tokens, live AI wait times, and past visits across all organizations.</p>
+                </div>
+                <div class="category-pills" id="appointmentFilterPills" style="margin:0;">
+                    <button type="button" class="category-pill active" data-filter="ALL">All</button>
+                    <button type="button" class="category-pill" data-filter="ACTIVE">Active</button>
+                    <button type="button" class="category-pill" data-filter="PAST">Completed / Cancelled</button>
+                </div>
+            </div>
+
+            <div id="myAppointmentsList" class="hospital-grid">
+                <p>Loading appointments...</p>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© <span id="currentYear"></span> QueueLess. AI-Powered Smart Queue Management.</p>
+        </footer>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

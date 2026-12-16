@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess | AI-Powered Smart Queue Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-icon">Q</span>
+                QueueLess
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Organizations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">AI Predictions</a></li>
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <a href="login.html" class="btn btn-outline-primary">Login</a>
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <span class="hero-tag">AI-POWERED SMART QUEUE MANAGEMENT</span>
+
+                    <h1>
+                        Skip The Wait.<br>
+                        <span>Save Every Minute.</span>
+                    </h1>
+
+                    <p>
+                        Reduce waiting time at hospitals, clinics, banks, government offices,
+                        and service centres. Generate digital tokens, view AI-predicted wait
+                        times that adapt in real time, and arrive right when it's your turn.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="register.html" class="btn btn-primary btn-lg">Book Smart Token</a>
+                        <a href="#services" class="btn btn-outline-secondary btn-lg">Explore Organizations</a>
+                    </div>
+
+                    <div class="hero-info mt-4">
+                        <span>✓ Multi-Organization Tokens</span>
+                        <span>✓ Real-Time AI Wait Estimates</span>
+                        <span>✓ Peak-Hour Forecasts</span>
+                    </div>
+                </div>
+
+                <!-- HERO LIVE PREVIEW CARD -->
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="queue-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5>Live AI Queue Tracker</h5>
+                                <p class="text-muted mb-0">City Care Multispeciality Hospital</p>
+                            </div>
+                            <span class="status-badge">● AI Live</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="text-center my-4">
+                            <p class="text-muted mb-1">YOUR DIGITAL TOKEN</p>
+                            <h1 class="token-number">#08</h1>
+                            <span class="text-muted">General Medicine • 3 Active Counters</span>
+                        </div>
+
+                        <div class="row text-center g-3">
+                            <div class="col-6">
+                                <div class="queue-stat">
+                                    <h3>03</h3>
+                                    <p>People Ahead</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="queue-stat">
+                                    <h3>11 min</h3>
+                                    <p>AI Estimated Wait</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between small fw-semibold">
+                                <span>Queue Progress</span>
+                                <span>72%</span>
+                            </div>
+                            <div class="progress mt-2">
+                                <div class="progress-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+
+                        <p class="text-center text-muted small mt-3 mb-0">
+                            AI adjusts wait estimates automatically as tokens are served.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANIZATIONS / SERVICES SECTION -->
+    <section class="services-section section-padding" id="services">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-tag">SUPPORTED ORGANIZATIONS</span>
+                <h2>One Platform for Every Queue</h2>
+                <p>Choose your organization, check live counter load, and book a token before stepping out.</p>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">🏥</div>
+                        <h4>Hospitals</h4>
+                        <p>Book OPD tokens across Cardiology, General Medicine, Orthopedics &amp; Diagnostics.</p>
+                        <a href="login.html">Open Dashboard →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">🩺</div>
+                        <h4>Specialty Clinics</h4>
+                        <p>Fast dental, dermatology &amp; eye care appointments with minimal waiting room crowds.</p>
+                        <a href="login.html">Open Dashboard →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">🏦</div>
+                        <h4>Banks &amp; Finance</h4>
+                        <p>Track teller counters, KYC desks, and loan advisory queues before visiting the branch.</p>
+                        <a href="login.html">Open Dashboard →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">🏛️</div>
+                        <h4>Civic &amp; Service Hubs</h4>
+                        <p>Smart tokens for Passport, RTO, Citizen Kendras, telecom &amp; utility service centres.</p>
+                        <a href="login.html">Open Dashboard →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section section-padding" id="how-it-works">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-tag">SIMPLE PROCESS</span>
+                <h2>How QueueLess Works</h2>
+                <p>Three clear steps from booking to walking straight to the counter.</p>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h4>Pick an Organization</h4>
+                        <p>Filter hospitals, clinics, banks, or citizen centres and compare live queue load.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h4>Check AI Forecast &amp; Book</h4>
+                        <p>Inspect hourly AI wait predictions, pick your department, and receive a digital token.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h4>Track Live Changes</h4>
+                        <p>Watch your position, turn time, and AI-adjusted waiting minutes update automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / AI SECTION -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <span class="section-tag">INTELLIGENT QUEUE AI</span>
+                    <h2 class="mt-3">Waiting Time That Adapts in Real Time</h2>
+                    <p class="mt-3">
+                        Static averages don't reflect rush hours or counter speed. QueueLess continuously
+                        recalculates your wait using live queue depth, active counter parallelism,
+                        time-of-day demand curves, and completed service pace.
+                    </p>
+                    <ul class="about-list">
+                        <li>Real-time AI wait recalculation as tokens move</li>
+                        <li>6-hour crowd forecast to pick the lowest-wait slot</li>
+                        <li>Instant digital tokens &amp; one-click cancellation</li>
+                        <li>Clear, transparent dashboard built for everyone</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="about-box">
+                        <h3>Smarter Queues</h3>
+                        <h1>Zero Wasted Hours</h1>
+                        <p>Hospitals • Clinics • Banks • Citizen Centres • Service Hubs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h4>QueueLess</h4>
+                    <p>AI-powered queue and appointment management for every organization.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>© <span id="currentYear"></span> QueueLess. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

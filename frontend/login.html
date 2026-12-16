@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | QueueLess</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+        <div class="auth-brand">
+            <a href="index.html" class="navbar-brand fw-bold">
+                <span class="brand-icon">Q</span>
+                QueueLess
+            </a>
+
+            <h1>Welcome Back to Smarter Queues</h1>
+            <p>
+                Sign in to book digital tokens, monitor live waiting times powered by AI,
+                and manage appointments across hospitals, banks, and service centres.
+            </p>
+
+            <div class="auth-highlights">
+                <div class="auth-highlight-item">
+                    <span class="auth-highlight-icon">🤖</span>
+                    <span>Dynamic AI wait-time updates as queues move</span>
+                </div>
+                <div class="auth-highlight-item">
+                    <span class="auth-highlight-icon">🏥</span>
+                    <span>Hospitals, Clinics, Banks &amp; Citizen Centres</span>
+                </div>
+                <div class="auth-highlight-item">
+                    <span class="auth-highlight-icon">📊</span>
+                    <span>6-hour crowd forecast to skip peak rush</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <h2>Login to Your Account</h2>
+            <p class="auth-subtitle">Enter your registered email and password to open your dashboard.</p>
+
+            <form id="loginForm" novalidate>
+                <div class="auth-form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        class="auth-input"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="auth-input-wrap">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            class="auth-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                        <button
+                            type="button"
+                            class="toggle-password-btn"
+                            onclick="togglePassword('loginPassword', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-row">
+                    <label class="auth-check" for="rememberEmail">
+                        <input type="checkbox" id="rememberEmail">
+                        <span>Remember my email</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="auth-submit-btn">Login</button>
+
+                <p id="loginMessage" class="auth-feedback"></p>
+            </form>
+
+            <div class="auth-footer-links">
+                <p>
+                    Don't have an account?
+                    <a href="register.html" class="auth-link">Create Free Account</a>
+                </p>
+                <a href="index.html" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
